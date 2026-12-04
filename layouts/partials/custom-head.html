@@ -1,0 +1,4 @@
+{{/* Wiki section: noindex for search engines */}}
+{{ if in .RelPermalink "/docs/wiki/" }}
+<meta name="robots" content="noindex, nofollow">
+{{ end }}

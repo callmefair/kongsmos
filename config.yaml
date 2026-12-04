@@ -1,0 +1,67 @@
+baseURL: "https://callmefair.github.io/kongsmos/"
+title: "Kongsmos"
+theme: "eureka"
+
+# 언어 버그 방지
+defaultContentLanguage: "en"
+languageCode: "en-us"
+disableLanguages: ["art"]
+
+# archetypes는 이미 치우셨으니 무시하도록 설정
+archetypeDir: "nothing"
+
+build:
+  writeStats: true
+
+menu:
+  main:
+    - name: Blog
+      url: docs/blog/
+      weight: 10
+    - name: Wiki
+      url: docs/wiki/
+      weight: 20
+    - name: Tags
+      url: tags/
+      weight: 30
+
+taxonomies:
+  tag: tags
+
+markup:
+  goldmark:
+    renderer:
+      hardLineBreak: true # 엔터키 한 번으로 줄바꿈 인식
+      unsafe: true
+  tableOfContents:
+    endLevel: 3
+    ordered: false
+    startLevel: 2
+
+params:
+  # 1. 다크모드 및 언어 버튼 (Eureka 표준 방식)
+  colorConfig: "auto"
+  defaultColor: "light"
+  enableDisplayLanguage: true 
+
+  main:
+    enableHero: true
+  
+  # 2. 수학 공식 (에러 해결 핵심: handler를 명시해야 함)
+  math:
+    enable: true
+    handler: "katex" # 여기에 handler가 없어서 에러가 났던 것입니다
+  
+  # 3. 기타 설정
+  iconfont: "fontawesome"
+  externalAssets: false
+
+languages:
+  ko:
+    languageName: "한국어"
+    contentDir: "content/ko"
+    weight: 1
+  en:
+    languageName: "English"
+    contentDir: "content/en"
+    weight: 2

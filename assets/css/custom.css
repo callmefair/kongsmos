@@ -1,0 +1,7 @@
+.prose, .max-w-prose {
+    max-width: 80% !important; /* 기본값은 약 65ch로 매우 좁습니다 */
+}
+/* 화면이 아주 넓을 때 전체 컨테이너 폭 조절 */
+.container {
+    max-width: 1400px !important;
+}

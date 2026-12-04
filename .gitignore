@@ -1,0 +1,17 @@
+# Hugo build output & cache
+/public/
+/resources/_gen/
+.hugo_build.lock
+themes/eureka/resources/_gen/
+
+# Node
+node_modules/
+
+# Secrets (API keys for AI proxy / Workers)
+.env
+.env.*
+.dev.vars
+
+# OS / editor
+.DS_Store
+Thumbs.db

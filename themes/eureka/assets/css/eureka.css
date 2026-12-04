@@ -1,0 +1,30 @@
+/* Tailwind base - put variables under: tailwind.config.js */
+@tailwind base;
+@import "base.css";
+/* Tailwind component classes registered by plugins*/
+@tailwind components;
+/* Site Specific */
+@import "prose.css";
+@import "site.css";
+/* Tailwind's utility classes - generated based on config file */
+@tailwind utilities;
+
+/* 1. 엔터키 강제 인식 (CSS 방식) */
+.prose, .markdown-body {
+    white-space: break-spaces !important; /* 다시 정상으로 되돌림 */
+}
+
+/* 2. 본문 텍스트 폭 확장 (폭이 안 따라오는 문제 해결) */
+.prose {
+    max-width: 100% !important; /* Tailwind의 너비 제한 해제 */
+    width: 100% !important;
+}
+
+/* 3. 목차(TOC)를 스크롤에 따라오게 고정 */
+@media (min-width: 1024px) {
+    .toc-container {
+        position: sticky !important;
+        top: 5rem !important; /* 상단 바 아래에 딱 붙게 */
+        z-index: 10;
+    }
+}

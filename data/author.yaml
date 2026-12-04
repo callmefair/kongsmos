@@ -1,0 +1,10 @@
+name: "사용자 이름" # 예: Kongsmos
+bio: "여기에 짧은 자기소개를 적으세요."
+avatar: "images/profile.jpg" # static/images/profile.jpg 폴더에 사진을 넣으면 나옵니다.
+social:
+  - name: github
+    icon: github
+    handler: 사용자ID
+  - name: email
+    icon: envelope
+    handler: example@email.com
