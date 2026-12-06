@@ -2,9 +2,8 @@ baseURL: "https://kongsmos.justcallmefair.workers.dev/" # 도메인 구매 후 �
 title: "Kongsmos"
 theme: "eureka"
 
-# 언어 버그 방지
-defaultContentLanguage: "en"
-languageCode: "en-us"
+# 한국어 기본: 한국어는 /, 영어는 /en/
+defaultContentLanguage: "ko"
 disableLanguages: ["art"]
 
 # archetypes는 이미 치우셨으니 무시하도록 설정
@@ -59,9 +58,11 @@ params:
 languages:
   ko:
     languageName: "한국어"
+    languageCode: "ko-KR"
     contentDir: "content/ko"
     weight: 1
   en:
     languageName: "English"
+    languageCode: "en-US"
     contentDir: "content/en"
     weight: 2
