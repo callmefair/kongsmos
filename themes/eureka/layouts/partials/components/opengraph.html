@@ -14,7 +14,7 @@
 <meta property="og:description" content="{{ . }}" />
 {{ else }}
 {{if .IsPage}}
-<meta property="og:description" content="{{ .Summary }}" />
+<meta property="og:description" content="{{ partial "utils/summary-text" . }}" />
 {{ else }}
 {{ with .Site.Params.Description }}
 <meta property="og:description" content="{{ . }}" />

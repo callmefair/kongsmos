@@ -32,6 +32,29 @@ markup:
     renderer:
       hardLineBreak: true # 엔터키 한 번으로 줄바꿈 인식
       unsafe: true
+    extensions:
+      # 수식 구간은 마크다운이 건드리지 않고 그대로 render-passthrough 훅에 넘김
+      # (a_1 + b_1의 _가 기울임으로 바뀌거나 \\가 \로 먹히는 문제 방지)
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['$', '$'], ['\(', '\)']]
+
+# KaTeX CSS·폰트·copy-tex를 npm 패키지(node_modules/katex)에서 가져옴.
+# 버전은 package.json에서 고정. mounts를 추가하면 기본값이 사라지므로 assets/static도 다시 명시.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static
+      target: static
+    - source: node_modules/katex/dist
+      target: assets/katex
+      includeFiles: ["katex.min.css", "contrib/copy-tex.min.js"]
+    - source: node_modules/katex/dist/fonts
+      target: static/katex/fonts
+      includeFiles: ["*.woff2"]
   tableOfContents:
     endLevel: 3
     ordered: false
@@ -46,10 +69,11 @@ params:
   main:
     enableHero: true
   
-  # 2. 수학 공식 (에러 해결 핵심: handler를 명시해야 함)
+  # 2. 수학 공식: Hugo가 빌드 때 렌더링 (layouts/_markup/render-passthrough.html)
+  #    테마의 브라우저용 KaTeX는 handler가 "katex"일 때만 켜지므로 다른 값으로 꺼둠
   math:
     enable: true
-    handler: "katex" # 여기에 handler가 없어서 에러가 났던 것입니다
+    handler: "hugo-build"
   
   # 3. 기타 설정
   iconfont: "fontawesome"

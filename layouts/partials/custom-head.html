@@ -3,6 +3,20 @@
 <meta name="robots" content="noindex, nofollow">
 {{ end }}
 
+{{/* KaTeX: 수식이 있는 글 + 목록 페이지(소개글 카드에 수식이 나올 수 있음)에서만 CSS(+폰트)와 copy-tex 로드.
+     JS 렌더러는 없음 (빌드 때 렌더링). 폰트는 실제로 쓰일 때만 브라우저가 받음.
+     .WordCount로 본문을 먼저 렌더링시켜야 render-passthrough 훅이 hasMath를 기록함 */}}
+{{ $_ := .WordCount }}
+{{ if or (.Store.Get "hasMath") (not .IsPage) }}
+{{ with resources.Get "katex/katex.min.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+{{/* copy-tex: 수식을 드래그해 복사하면 렌더링 결과 대신 원본 LaTeX가 복사됨 */}}
+{{ with resources.Get "katex/contrib/copy-tex.min.js" | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
+
 {{/* hreflang: 검색엔진에게 "이 글의 다른 언어 버전은 여기"라고 알려줌.
      구글이 검색자 언어에 맞는 버전을 결과에 보여줌 (강제 리다이렉트 없음) */}}
 {{ if .IsTranslated }}

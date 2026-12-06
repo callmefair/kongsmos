@@ -1,0 +1,27 @@
+{{- /*
+  수식 렌더 훅: $...$ / $$...$$ 구간을 Hugo 내장 KaTeX로 빌드 때 HTML로 변환.
+
+  - data-tex: 원본 LaTeX 보존. 나중에 "기호 설명 모드"가 이 값을 꺼내
+    tokenizer로 \htmlData 이름표를 심고 브라우저 KaTeX로 다시 렌더링함.
+  - output htmlAndMathml: 화면용 HTML + 스크린리더·copy-tex용 MathML(원본 TeX 포함).
+  - 문법 오류는 빌드를 멈추지 않고 경고로 남기고, 화면엔 원본을 빨간 코드로 표시.
+  - <!--katex--> 표시: 소개글(summary-html/summary-text)이 수식 구간을 정확히 찾기 위한 경계.
+    HTML 주석이라 화면엔 안 보이고, 배포 시 minify가 지움. 형식을 바꾸면 두 partial의 정규식도 같이 바꿀 것.
+*/ -}}
+{{- $block := eq .Type "block" }}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" $block "throwOnError" true "strict" "ignore" }}
+{{- $cls := cond $block "math math-display" "math math-inline" }}
+{{- /* Go 템플릿은 템플릿 안의 HTML 주석을 지우므로 safeHTML로 넣어야 출력에 남음 */}}
+{{- $open := "<!--katex-->" | safeHTML }}
+{{- $close := "<!--/katex-->" | safeHTML }}
+{{- /* 주의: 출력 앞뒤에 줄바꿈이 섞이면 .prose p의 white-space: pre-line 때문에
+     수식이 자기 줄로 떨어짐. 그래서 모든 태그를 {{- -}}로 감싸 공백을 제거함 */ -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "수식 렌더링 실패 (%s): %s" $.Page.File.Path . -}}
+    <span class="{{ $cls }} math-error" data-tex="{{ $.Inner }}">{{ $open }}<code>{{ $.Inner }}</code>{{ $close }}</span>
+  {{- else -}}
+    <span class="{{ $cls }}" data-tex="{{ $.Inner }}">{{ $open }}{{ .Value }}{{ $close }}</span>
+  {{- end -}}
+{{- end -}}
+{{- .Page.Store.Set "hasMath" true -}}

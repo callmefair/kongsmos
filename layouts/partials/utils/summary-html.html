@@ -1,0 +1,23 @@
+{{- /*
+  목록 카드용 소개글 (HTML). 수식은 렌더링된 모습 그대로 두고 나머지 태그만 벗김.
+  description이 있으면 그것을 우선 사용.
+  사용: {{ partial "utils/summary-html" . }}
+*/ -}}
+{{- $out := "" }}
+{{- if .Description }}
+  {{- $out = .Description | plainify | htmlUnescape | htmlEscape }}
+{{- else if .Summary }}
+  {{- $s := string .Summary }}
+  {{- $re := `(?s)<span class="math[^"]*" data-tex="[^"]*"><!--katex-->.*?<!--/katex--></span>` }}
+  {{- $maths := findRE $re $s }}
+  {{- /* 1) 수식을 자리표시자로 빼두고 → 2) 나머지 태그 제거 → 3) 수식 복원 */}}
+  {{- range $i, $m := $maths }}
+    {{- $s = replace $s $m (printf "KATEXPH%dX" $i) 1 }}
+  {{- end }}
+  {{- $s = $s | plainify | htmlUnescape | htmlEscape }}
+  {{- range $i, $m := $maths }}
+    {{- $s = replace $s (printf "KATEXPH%dX" $i) $m 1 }}
+  {{- end }}
+  {{- $out = $s }}
+{{- end }}
+{{- return ($out | safeHTML) }}

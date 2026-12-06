@@ -61,6 +61,15 @@ code {
     width: 100% !important;
 }
 
+/* 수식 문법 오류: 원본을 빨간 코드로 표시 (render-passthrough.html의 math-error) */
+.math-error code {
+    color: #cc0000;
+    background: rgba(204, 0, 0, 0.08);
+}
+.dark .math-error code {
+    color: #ff6b6b;
+}
+
 /* 3. 목차(TOC) 스크롤 따라오기 */
 @media (min-width: 1024px) {
     .kongsmos-toc-wrapper {

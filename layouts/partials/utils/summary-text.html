@@ -1,0 +1,14 @@
+{{- /*
+  검색엔진·SNS 미리보기용 소개글 (순수 텍스트). 렌더링이 불가능한 곳이라
+  수식 자리에 원본 LaTeX를 $...$로 넣음. description이 있으면 그것을 우선 사용.
+  사용: {{ partial "utils/summary-text" . }}
+*/ -}}
+{{- $out := "" }}
+{{- if .Description }}
+  {{- $out = .Description | plainify | htmlUnescape }}
+{{- else if .Summary }}
+  {{- $re := `(?s)<span class="math[^"]*" data-tex="([^"]*)"><!--katex-->.*?<!--/katex--></span>` }}
+  {{- $s := replaceRE $re "$$$1$$" (string .Summary) }}
+  {{- $out = $s | plainify | htmlUnescape | strings.TrimSpace }}
+{{- end }}
+{{- return $out }}
