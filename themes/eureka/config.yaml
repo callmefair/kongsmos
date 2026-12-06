@@ -3,8 +3,8 @@ build:
 
 module:
   imports:
-    - path: wangchucheng.com/hugo-marble/search
-    - path: wangchucheng.com/hugo-marble/utils
+    # hugo-marble/search, hugo-marble/utils 제거: 원작자 모듈 서버가 사라져 받을 수 없고,
+    # 실제 사용처도 없음 (head.html의 noindex partial은 주석 처리됨)
     - path: github.com/FortAwesome/Font-Awesome
       mounts:
         - source: js-packages/@fortawesome/fontawesome-svg-core
