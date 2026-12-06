@@ -11,7 +11,8 @@
   --color-primary-text: rgba(0, 0, 0, 0.85);
   --color-secondary-text: rgba(0, 0, 0, 0.7);
   --color-tertiary-text: rgba(0, 0, 0, 0.55);
-  --fonts-eureka: "Lora", "Noto Serif SC";
+  /* 영문은 Lora, 한글은 Noto Serif KR (data/styles/default.yaml과 맞출 것) */
+  --fonts-eureka: "Lora", "Noto Serif KR";
 }
 
 .dark {
