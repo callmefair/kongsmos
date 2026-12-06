@@ -1,4 +1,4 @@
-baseURL: "https://callmefair.github.io/kongsmos/"
+baseURL: "https://kongsmos.justcallmefair.workers.dev/" # 도메인 구매 후 교체
 title: "Kongsmos"
 theme: "eureka"
 
