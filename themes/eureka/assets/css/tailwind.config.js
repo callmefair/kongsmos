@@ -5,9 +5,10 @@ module.exports = {
   important: true,
   darkMode: "class",
   content: [
-    themeDir + "hugo_stats.json",
+    // Hugo가 빌드 때 블로그 루트에 쓰는 "실제로 쓰인 클래스 목록" (config.yaml의 writeStats)
+    // 예전엔 themeDir + "hugo_stats.json"(존재하지 않는 파일)을 보고 있었음
+    "hugo_stats.json",
     themeDir + "layouts/**/*.html",
-    themeDir + "exampleSite/content/**/*.html",
     "layouts/**/*.html",
     "content/**/*.html",
   ],
