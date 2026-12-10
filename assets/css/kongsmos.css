@@ -1,0 +1,44 @@
+/* Kongsmos 사용자 수정 (eureka.css가 tailwind utilities 뒤, 맨 마지막에 import) */
+
+/* 1. 엔터키 줄바꿈은 CSS가 아니라 config.yaml의 hardWraps가 <br>로 처리함.
+   (예전 white-space: pre-line 우회는 HTML 속 줄바꿈까지 드러내서 수식 앞뒤가 끊기는 버그를 냈음) */
+
+/* 2. 본문 텍스트 폭 확장 */
+.prose {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* 수식 문법 오류: 원본을 빨간 코드로 표시 (render-passthrough.html의 math-error) */
+.math-error code {
+    color: #cc0000;
+    background: rgba(204, 0, 0, 0.08);
+}
+.dark .math-error code {
+    color: #ff6b6b;
+}
+
+/* 수식 넘침 처리: 테마 prose.css는 모든 .katex에 overflow-y: hidden을 걸어서
+   x^2의 2, 적분 위끝 같은 위첨자가 잘렸음. 문장 속 수식은 그대로 두고,
+   블록 수식만 가로 스크롤 + 위아래 여유 공간으로 처리 */
+.prose .katex {
+    overflow: visible !important;
+}
+.prose .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.4em 0;
+}
+
+/* 3. 목차(TOC) 스크롤 따라오기 */
+@media (min-width: 1024px) {
+    .kongsmos-toc-wrapper {
+        position: sticky;
+        top: 4rem;
+        align-self: flex-start;
+    }
+    .sticky-toc {
+        max-height: calc(100vh - 8rem);
+        overflow-y: auto;
+    }
+}
