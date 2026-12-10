@@ -30,7 +30,9 @@ taxonomies:
 markup:
   goldmark:
     renderer:
-      hardLineBreak: true # 엔터키 한 번으로 줄바꿈 인식
+      # 옵시디언처럼 엔터 한 번 = 줄바꿈(<br>), 빈 줄 = 새 문단
+      # (정식 이름은 hardWraps. 예전 hardLineBreak는 없는 이름이라 무시되고 있었음)
+      hardWraps: true
       unsafe: true
     extensions:
       # 수식 구간은 마크다운이 건드리지 않고 그대로 render-passthrough 훅에 넘김

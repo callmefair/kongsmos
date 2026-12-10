@@ -49,11 +49,8 @@ code {
 
 /* === User customizations === */
 
-/* 1. 엔터키 — 옵시디언 단일 \n을 줄바꿈으로 인식
-   (hardLineBreak: true와 함께 동작; p 태그에만 적용해 코드블록 영향 차단) */
-.prose p {
-    white-space: pre-line;
-}
+/* 1. 엔터키 줄바꿈은 CSS가 아니라 config.yaml의 hardWraps가 <br>로 처리함.
+   (예전 white-space: pre-line 우회는 HTML 속 줄바꿈까지 드러내서 수식 앞뒤가 끊기는 버그를 냈음) */
 
 /* 2. 본문 텍스트 폭 확장 */
 .prose {
