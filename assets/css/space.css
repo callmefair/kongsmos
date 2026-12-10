@@ -1,0 +1,127 @@
+/* ==========================================================
+   Kongsmos 우주 테마 (404에서 시험 중 → 첫 화면에서 재사용 예정)
+   색은 λ 섬 이미지에서 뽑은 팔레트 기반.
+   대비: 배경 #0b1020 기준 본문 #e8e4d8 ≈ 15:1, 보조 #a9afc4 ≈ 8:1,
+        포인트 #d9a441 ≈ 8:1, 링크 #9cc97a ≈ 10:1 (WCAG AA 4.5:1 이상)
+   ========================================================== */
+.ks-space {
+  --space-bg: #0b1020;          /* 깊은 남색 우주 (완전 검정은 피함) */
+  --space-bg-2: #161c38;        /* 가장자리 은하빛 */
+  --space-text: #e8e4d8;        /* 살짝 누른 흰색 (구름) */
+  --space-muted: #a9afc4;       /* 보조 글자 */
+  --space-sand: #d9a441;        /* 사암 황토 (바위) */
+  --space-moss: #9cc97a;        /* 이끼 초록 (숲) */
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  color: var(--space-text);
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(90, 110, 200, 0.18), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(217, 164, 65, 0.10), transparent 50%),
+    linear-gradient(160deg, var(--space-bg-2), var(--space-bg) 60%);
+}
+
+/* 별밭 */
+.ks-starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ks-starfield circle {
+  fill: #fff;
+  opacity: 0.55;
+  animation: ks-twinkle 6s ease-in-out infinite;
+}
+@keyframes ks-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.8; }
+}
+
+/* 글자 자리 뒤는 별을 옅게 (가독성) */
+.ks-space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(11, 16, 32, 0.75) 0%, rgba(11, 16, 32, 0) 45%);
+  pointer-events: none;
+}
+.ks-space > .ks-content {
+  position: relative;
+  z-index: 1;
+  /* flex 안에서 글 상자가 한 줄로 늘어나 화면을 넘치지 않게 (모바일) */
+  min-width: 0;
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* 천천히 떠다니는 천체 */
+.ks-float {
+  display: inline-block;
+  animation: ks-float 7s ease-in-out infinite;
+}
+@keyframes ks-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* "동작 줄이기" 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .ks-starfield circle,
+  .ks-float {
+    animation: none;
+  }
+}
+
+/* ---------- 404 ---------- */
+.ks-404 {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  word-break: keep-all; /* 한국어를 단어 중간에서 끊지 않음 ("우/주" 방지) */
+}
+.ks-404 .ks-symbol {
+  font-size: clamp(4rem, 14vw, 8rem);
+  line-height: 1;
+  color: var(--space-sand);
+  text-shadow: 0 0 40px rgba(217, 164, 65, 0.35);
+}
+.ks-404 .ks-symbol .katex { color: inherit; }
+.ks-404 h1 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--space-text);
+}
+.ks-404 p {
+  margin: 0;
+  color: var(--space-muted);
+  line-height: 1.8;
+}
+.ks-404 .ks-home {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid rgba(156, 201, 122, 0.5);
+  border-radius: 999px;
+  color: var(--space-moss);
+  text-decoration: none;
+  transition: background 0.3s, border-color 0.3s;
+}
+/* 테마의 전역 a:hover 색(청록)을 이기기 위해 !important */
+.ks-404 .ks-home:hover,
+.ks-404 .ks-home:hover * {
+  background: rgba(156, 201, 122, 0.12);
+  border-color: var(--space-moss);
+  color: var(--space-moss) !important;
+}
+.ks-404 .ks-footnote {
+  margin-top: 3rem;
+  font-size: 0.8rem;
+  color: var(--space-muted);
+  opacity: 0.6;
+}

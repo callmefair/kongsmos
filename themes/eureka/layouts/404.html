@@ -1,5 +1,30 @@
+{{- /*
+  Kongsmos 404: "우주의 여집합(Uᶜ)"
+  ∅(공집합)는 태양 자리로 아껴두고, 여기선 Uᶜ = ∅ 로 살짝 윙크만.
+  우주 배경/색은 assets/css/space.css, 별은 partials/space/starfield.html
+*/ -}}
 {{ define "main" }}
-<div class="bg-secondary-bg rounded overflow-hidden mt-12 px-4 py-32 text-center">
-    <span class="text-3xl">404 - Page not found</span>
+{{- $ko := eq .Site.Language.Lang "ko" }}
+{{- $sym := transform.ToMath `U^{\mathsf{c}}` (dict "output" "html") }}
+{{- $wink := transform.ToMath `U^{\mathsf{c}} = \varnothing` (dict "output" "html") }}
+<div class="ks-space ks-404 mx-4 mt-8 mb-8 lg:mx-0">
+  {{ partial "space/starfield" (dict "count" 110) }}
+  <div class="ks-content">
+    <div class="ks-symbol ks-float">{{ $sym }}</div>
+    {{- if $ko }}
+    <h1>우주의 바깥에 도착했어요</h1>
+    <p>찾으시는 페이지는 아직 만들어지지 않은 우주에 있어요.</p>
+    {{- else }}
+    <h1>You've drifted outside the universe</h1>
+    <p>The page you're looking for lives in a universe that hasn't been made yet.</p>
+    {{- end }}
+    <a class="ks-home" href="{{ .Site.Home.RelPermalink }}">
+      {{ if $ko }}알려진 우주로 돌아가기{{ else }}Back to the known universe{{ end }}
+    </a>
+    <div class="ks-footnote">
+      {{ if $ko }}덧:{{ else }}P.S.{{ end }} {{ $wink }}
+      {{ if $ko }}이니, 사실 아무것도 없는 곳이에요.{{ else }}— so there's really nothing here.{{ end }}
+    </div>
+  </div>
 </div>
 {{ end }}

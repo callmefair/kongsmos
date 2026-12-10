@@ -1,0 +1,18 @@
+{{- /*
+  우주 배경(별밭). 404에서 먼저 시험하고, 나중에 첫 화면(행성 선택)에서 재사용할 부품.
+  - JS 없음. 별 위치는 FNV 해시로 만든 "고정된 무작위"라 빌드마다 같은 하늘.
+  - 가운데(글자 자리)는 별이 옅어지도록 덮개를 씌워 가독성 확보.
+  - OS의 "동작 줄이기"를 켠 사람에겐 반짝임을 멈춤.
+  사용: {{ partial "space/starfield" (dict "count" 90) }}
+*/ -}}
+{{- $count := .count | default 90 }}
+<svg class="ks-starfield" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {{- range $i := seq $count }}
+    {{- $h := hash.FNV32a (printf "star-%d" $i) }}
+    {{- $x := mod $h 1000 }}
+    {{- $y := mod (div $h 1000) 600 }}
+    {{- $r := add 0.4 (div (mod (div $h 600000) 13) 10.0) }}
+    {{- $delay := mod (div $h 7) 60 }}
+    <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $r }}" style="animation-delay: -{{ div $delay 10.0 }}s"/>
+  {{- end }}
+</svg>
