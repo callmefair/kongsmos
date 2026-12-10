@@ -17,6 +17,13 @@
 {{ end }}
 {{ end }}
 
+{{/* Cloudflare Web Analytics: 쿠키 없는 방문 통계. 배포 빌드에서만 (로컬 미리보기는 집계 안 함) */}}
+{{ with .Site.Params.cfWebAnalyticsToken }}
+{{ if hugo.IsProduction }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+{{ end }}
+{{ end }}
+
 {{/* hreflang: 검색엔진에게 "이 글의 다른 언어 버전은 여기"라고 알려줌.
      구글이 검색자 언어에 맞는 버전을 결과에 보여줌 (강제 리다이렉트 없음) */}}
 {{ if .IsTranslated }}

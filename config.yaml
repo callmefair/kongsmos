@@ -77,6 +77,10 @@ params:
     enable: true
     handler: "hugo-build"
   
+  # Cloudflare Web Analytics 토큰 (대시보드 → Web Analytics → 사이트의 JS snippet 안 "token" 값).
+  # 페이지 HTML에 그대로 노출되는 공개 값이라 비밀 아님. 비워두면 추적 코드 안 넣음.
+  cfWebAnalyticsToken: "59b96c28826749e1a031414ac847dbdc"
+
   # 3. 기타 설정
   iconfont: "fontawesome"
   externalAssets: false
