@@ -14,7 +14,9 @@
   {{- $nodes = $nodes | append (dict
       "id" $from
       "title" .Title
-      "card" (.Params.card | default .Type)
+      "card" (.Params.card | default (cond (eq .Type "docs") "" .Type))
+      "date" (cond .Date.IsZero "" (.Date.Format "2006-01-02"))
+      "lastmod" (cond .Lastmod.IsZero "" (.Lastmod.Format "2006-01-02"))
       "subject" (.Params.subject | default "")
       "chapter" (.Params.chapter | default "")
       "tags" $tags) }}

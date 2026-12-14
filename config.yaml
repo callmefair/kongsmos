@@ -19,6 +19,10 @@ enableRobotsTXT: true
 # 만들어버리는 것 방지. 별명은 데이터로만 남아서 나중에 위키링크 연결·검색에 씀
 disableAliases: true
 
+# 수정일(lastmod)을 git 커밋 날짜에서 자동으로. 순서: git → lastmod → date
+# 클라우드 빌드의 얕은 clone 대비: package.json build의 scripts/git-unshallow.mjs
+enableGitInfo: true
+
 menu:
   main:
     - name: Blog
