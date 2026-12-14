@@ -8,5 +8,10 @@
     {{ . }}
   {{ end }}
 
-  {{ .Content }}
+  {{/* Kongsmos: [[위키링크]] 변환 (layouts/partials/wiki/links.html) */}}
+  {{ $wl := partial "wiki/links" (dict "page" . "content" .Content) }}
+  {{ range $wl.broken }}
+    {{ warnf "위키링크: %s 의 [[%s]] 를 찾지 못했어요" $.File.Path . }}
+  {{ end }}
+  {{ $wl.html }}
 </article>

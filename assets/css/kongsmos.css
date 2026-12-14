@@ -30,6 +30,17 @@
     padding: 0.4em 0;
 }
 
+/* 위키링크: 못 찾은 링크는 위키백과 "빨간 링크"처럼 붉은 점선 (wiki/links.html) */
+.prose .wikilink-broken {
+    color: #c0392b;
+    text-decoration: underline dashed;
+    text-underline-offset: 3px;
+    cursor: help;
+}
+.dark .prose .wikilink-broken {
+    color: #ff6b6b;
+}
+
 /* 3. 목차(TOC) 스크롤 따라오기 */
 @media (min-width: 1024px) {
     .kongsmos-toc-wrapper {

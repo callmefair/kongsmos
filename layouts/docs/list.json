@@ -1,0 +1,28 @@
+{{- /*
+  위키 연결 기록: /docs/wiki/index.json (content/ko/docs/wiki/_index.md 의 outputs에 json이 있을 때만)
+  nodes: 카드 (subject, chapter = 그래프의 "거리" 축, tags = Properties 해시태그)
+  links: 연결 (section = 링크가 있던 h2 = 그래프의 "종류" 축)
+*/ -}}
+{{- $nodes := slice }}
+{{- $links := slice }}
+{{- $broken := slice }}
+{{- range .RegularPagesRecursive }}
+  {{- $from := .RelPermalink }}
+  {{- $wl := partial "wiki/links" (dict "page" . "content" .Content) }}
+  {{- $tags := $wl.tags }}
+  {{- with .Params.tags }}{{ $tags = $tags | append . | uniq }}{{ end }}
+  {{- $nodes = $nodes | append (dict
+      "id" $from
+      "title" .Title
+      "card" (.Params.card | default .Type)
+      "subject" (.Params.subject | default "")
+      "chapter" (.Params.chapter | default "")
+      "tags" $tags) }}
+  {{- range $wl.links }}
+    {{- $links = $links | append (dict "from" $from "to" .to "section" .section) }}
+  {{- end }}
+  {{- range $wl.broken }}
+    {{- $broken = $broken | append (dict "from" $from "name" .) }}
+  {{- end }}
+{{- end }}
+{{- dict "nodes" $nodes "links" $links "broken" $broken | jsonify (dict "indent" "  ") }}

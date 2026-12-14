@@ -14,3 +14,5 @@ cascade:
 A personal archive of math definitions, theorems, and proof techniques.
 
 Each entry is short. Full proofs and exposition live in the Blog.
+
+The wiki is kept in Korean only, as personal study notes. [Browse the Korean wiki →](/docs/wiki/)

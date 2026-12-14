@@ -8,6 +8,9 @@
   {{- $out = .Description | plainify | htmlUnescape | htmlEscape }}
 {{- else if .Summary }}
   {{- $s := string .Summary }}
+  {{- /* 위키링크는 표시 텍스트만: [[이름|표시]] → 표시, [[이름]] → 이름 */}}
+  {{- $s = replaceRE `\[\[[^\[\]|]+\|(.+?)\]\]` "$1" $s }}
+  {{- $s = replaceRE `\[\[([^\[\]|]+?)\]\]` "$1" $s }}
   {{- $re := `(?s)<span class="math[^"]*" data-tex="[^"]*"><!--katex-->.*?<!--/katex--></span>` }}
   {{- $maths := findRE $re $s }}
   {{- /* 1) 수식을 자리표시자로 빼두고 → 2) 나머지 태그 제거 → 3) 수식 복원 */}}

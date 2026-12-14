@@ -9,6 +9,8 @@
 {{- else if .Summary }}
   {{- $re := `(?s)<span class="math[^"]*" data-tex="([^"]*)"><!--katex-->.*?<!--/katex--></span>` }}
   {{- $s := replaceRE $re "$$$1$$" (string .Summary) }}
+  {{- $s = replaceRE `\[\[[^\[\]|]+\|(.+?)\]\]` "$1" $s }}
+  {{- $s = replaceRE `\[\[([^\[\]|]+?)\]\]` "$1" $s }}
   {{- $out = $s | plainify | htmlUnescape | strings.TrimSpace }}
 {{- end }}
 {{- return $out }}

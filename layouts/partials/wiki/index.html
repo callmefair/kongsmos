@@ -1,0 +1,30 @@
+{{- /*
+  위키링크 이름표: "소문자 이름" → 한국어 위키 카드 페이지.
+  우선순위: 파일명 → 제목 → aliases (앞 순위가 이미 차지한 이름은 덮어쓰지 않음)
+  사용: {{ $idx := partialCached "wiki/index" "wiki-index" }}
+*/ -}}
+{{- $site := site }}
+{{- range site.Sites }}
+  {{- if eq .Language.Lang "ko" }}{{ $site = . }}{{ end }}
+{{- end }}
+{{- $idx := dict }}
+{{- with $site.GetPage "/docs/wiki" }}
+  {{- $pages := .RegularPagesRecursive }}
+  {{- range $pass := slice "file" "title" "aliases" }}
+    {{- range $pages }}
+      {{- $p := . }}
+      {{- $names := slice }}
+      {{- if eq $pass "file" }}{{ with .File }}{{ $names = slice .ContentBaseName }}{{ end }}
+      {{- else if eq $pass "title" }}{{ $names = slice .Title }}
+      {{- else }}{{ with .Params.aliases }}{{ $names = . }}{{ end }}
+      {{- end }}
+      {{- range $names }}
+        {{- $k := lower (strings.TrimSpace (string .)) }}
+        {{- if and $k (not (index $idx $k)) }}
+          {{- $idx = merge $idx (dict $k $p) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $idx }}

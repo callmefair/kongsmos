@@ -1,6 +1,8 @@
 ---
 title: "Wiki"
 layout: docs
+# json: 위키 카드 연결 기록(/docs/wiki/index.json), 나중에 그래프 뷰가 읽음
+outputs: [html, json]
 # 위키는 검색 결과에 안 내보냄 (토막글이라). 이 페이지 + 아래 모든 카드에 적용
 noindex: true
 sitemap:

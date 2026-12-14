@@ -1,0 +1,80 @@
+{{- /*
+  렌더링된 본문 HTML의 위키링크를 실제 링크로 바꿈. md는 옵시디언 문법 그대로 유지.
+    [[이름]]  [[이름|표시]]  [[이름#섹션]]  [[이름#섹션|표시]]
+  코드(pre, code)와 수식 안은 건드리지 않음. 옵시디언도 코드 안 링크는 무시함.
+
+  사용: {{ $wl := partial "wiki/links" (dict "page" . "content" .Content) }}
+  반환: html   바뀐 본문
+        links  [{to, section}]  section = 링크가 있던 h2 제목 (그래프의 "종류" 축)
+        broken [이름]           못 찾은 링크
+        tags   [태그]           Properties 섹션의 #해시태그
+*/ -}}
+{{- $page := .page }}
+{{- $s := string .content }}
+{{- $idx := partialCached "wiki/index" "wiki-index" }}
+{{- $tip := cond (eq $page.Lang "en") "This universe hasn't been made yet" "아직 만들어지지 않은 우주예요" }}
+
+{{- /* 1) 코드·수식을 자리표시자로 빼두기 */}}
+{{- $protRe := `(?s)<pre[\s>].*?</pre>|<code[\s>].*?</code>|<span class="math[^"]*" data-tex="[^"]*"><!--katex-->.*?<!--/katex--></span>` }}
+{{- $prot := findRE $protRe $s }}
+{{- range $i, $m := $prot }}
+  {{- $s = replace $s $m (printf "WIKIPH%dX" $i) 1 }}
+{{- end }}
+
+{{- /* 2) h2 기준으로 섹션을 나눠 링크마다 어느 섹션에 있었는지 기록 */}}
+{{- $linkRe := `\[\[([^\[\]|#]+)(?:#([^\[\]|]*))?(?:\|(.+?))?\]\]` }}
+{{- $chunks := split $s "<h2" }}
+{{- $out := slice }}
+{{- $links := slice }}
+{{- $broken := slice }}
+{{- $tags := slice }}
+{{- range $ci, $chunk := $chunks }}
+  {{- $section := "" }}
+  {{- if gt $ci 0 }}
+    {{- $section = index (split $chunk "</h2>") 0 | replaceRE `^[^>]*>` "" | plainify | htmlUnescape | strings.TrimSpace }}
+  {{- end }}
+
+  {{- range findRESubmatch $linkRe $chunk }}
+    {{- $full := index . 0 }}
+    {{- $rawName := index . 1 }}
+    {{- $sec := index . 2 }}
+    {{- $disp := index . 3 }}
+    {{- /* 타이포그래퍼가 바꾼 따옴표 등을 원래 문자로 되돌려서 파일명과 비교 */}}
+    {{- $name := htmlUnescape $rawName }}
+    {{- range slice (slice "’" "'") (slice "‘" "'") (slice "“" "\"") (slice "”" "\"") (slice "…" "...") (slice "–" "--") (slice "—" "---") }}
+      {{- $name = replace $name (index . 0) (index . 1) }}
+    {{- end }}
+    {{- $name = strings.TrimSpace $name }}
+    {{- if not $disp }}
+      {{- $disp = cond (ne $sec "") (printf "%s › %s" $rawName $sec) $rawName }}
+    {{- end }}
+    {{- $html := "" }}
+    {{- with index $idx (lower $name) }}
+      {{- $href := .RelPermalink }}
+      {{- with $sec }}{{ $href = printf "%s#%s" $href (anchorize (htmlUnescape .)) }}{{ end }}
+      {{- $html = printf `<a class="wikilink" href="%s">%s</a>` $href $disp }}
+      {{- $links = $links | append (dict "to" .RelPermalink "section" $section) }}
+    {{- else }}
+      {{- $html = printf `<span class="wikilink wikilink-broken" title="%s">%s</span>` $tip $disp }}
+      {{- $broken = $broken | append $name }}
+    {{- end }}
+    {{- $chunk = replace $chunk $full $html 1 }}
+  {{- end }}
+
+  {{- if eq (lower $section) "properties" }}
+    {{- $text := $chunk | plainify | htmlUnescape }}
+    {{- range findRESubmatch `(?:^|\s)#([^\s#<>]+)` $text }}
+      {{- $tags = $tags | append (index . 1) }}
+    {{- end }}
+  {{- end }}
+
+  {{- $out = $out | append $chunk }}
+{{- end }}
+{{- $s = delimit $out "<h2" }}
+
+{{- /* 3) 코드·수식 복원 */}}
+{{- range $i, $m := $prot }}
+  {{- $s = replace $s (printf "WIKIPH%dX" $i) $m 1 }}
+{{- end }}
+
+{{- return (dict "html" ($s | safeHTML) "links" (uniq $links) "broken" (uniq $broken) "tags" (uniq $tags)) }}
