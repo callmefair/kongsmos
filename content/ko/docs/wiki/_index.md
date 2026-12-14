@@ -1,6 +1,14 @@
 ---
 title: "Wiki"
 layout: docs
+# 위키는 검색 결과에 안 내보냄 (토막글이라). 이 페이지 + 아래 모든 카드에 적용
+noindex: true
+sitemap:
+  disable: true
+cascade:
+  noindex: true
+  sitemap:
+    disable: true
 ---
 
 수학 정의·정리·증명 테크닉 기록보관소.

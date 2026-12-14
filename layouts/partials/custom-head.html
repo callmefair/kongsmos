@@ -1,6 +1,8 @@
-{{/* Wiki section: noindex for search engines */}}
-{{ if in .RelPermalink "/docs/wiki/" }}
-<meta name="robots" content="noindex, nofollow">
+{{/* noindex: 검색 결과엔 넣지 말되(noindex), 페이지 속 링크는 따라가도 됨(follow).
+     위키는 docs/wiki/_index.md의 cascade로 자동 지정. 글 하나만 숨기고 싶으면 front matter에 noindex: true.
+     주의: robots.txt로 막으면 로봇이 이 태그를 못 읽으니, robots.txt는 열어둘 것 */}}
+{{ if .Params.noindex }}
+<meta name="robots" content="noindex, follow">
 {{ end }}
 
 {{/* KaTeX: 수식이 있는 글 + 목록 페이지(소개글 카드에 수식이 나올 수 있음)에서만 CSS(+폰트)와 copy-tex 로드.

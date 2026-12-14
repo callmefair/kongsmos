@@ -12,6 +12,13 @@ archetypeDir: "nothing"
 build:
   writeStats: true
 
+# /robots.txt 생성 (내용은 layouts/robots.txt)
+enableRobotsTXT: true
+
+# 옵시디언 노트의 aliases(별명: "확률변수", "rv" 등)를 Hugo가 리다이렉트 페이지로
+# 만들어버리는 것 방지. 별명은 데이터로만 남아서 나중에 위키링크 연결·검색에 씀
+disableAliases: true
+
 menu:
   main:
     - name: Blog
